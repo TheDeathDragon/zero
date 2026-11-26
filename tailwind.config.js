@@ -7,6 +7,7 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['var(--font-serif)', ...defaultTheme.fontFamily.sans],
+        site: ['var(--font-site)', ...defaultTheme.fontFamily.sans],
       },
       typography: () => ({
         DEFAULT: {

@@ -17,8 +17,9 @@ export const revalidate = 3600 // 缓存 1 小时
 //   return slugs.map((slug) => ({ slug }))
 // }
 
-export const generateMetadata = async ({ params }: { params: { slug: string } }) => {
-  const post = await getPostBySlug(params.slug)
+export const generateMetadata = async ({ params }: { params: Promise<{ slug: string }> }) => {
+  const { slug } = await params
+  const post = await getPostBySlug(slug)
   return {
     title: `${post?.title} - 雪落的小屋`,
     description: post?.description,
@@ -26,8 +27,9 @@ export const generateMetadata = async ({ params }: { params: { slug: string } })
   }
 }
 
-export default async function PostLayout({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug)
+export default async function PostLayout({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const post = await getPostBySlug(slug)
 
   if (!post) {
     return notFound()

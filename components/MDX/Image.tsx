@@ -29,7 +29,8 @@ function convertImagePath(src?: string): string {
 
 const Image = (props: DetailedHTMLProps<ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement>) => {
   const [isReady, setIsReady] = useState(false)
-  const imageSrc = convertImagePath(props.src)
+  const srcString = typeof props.src === 'string' ? props.src : undefined
+  const imageSrc = convertImagePath(srcString)
 
   return (
     <>

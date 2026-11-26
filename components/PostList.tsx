@@ -21,7 +21,7 @@ export default function PostList({ initialPosts }: PostListProps) {
   const maskRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const hoverRef = useRef<any>(null)
-  const timerRef = useRef<number>()
+  const timerRef = useRef<number>(0)
   const finishedRef = useRef<boolean>(false)
   const [maskHeight, setMaskHeight] = useState(0)
   const [maskTop, setMaskTop] = useState(0)

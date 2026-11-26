@@ -3,12 +3,9 @@
 import clsx from 'clsx'
 import './index.css'
 import { BookOpen, Codepen, Ghost, HeartPulse, ScrollText, Sparkles } from 'lucide-react'
-import localFont from 'next/font/local'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { FC, useState } from 'react'
-
-const siteFont = localFont({ src: '../../assets/font/LxgwWenKai.otf', display: 'swap' })
 
 const Header: FC = () => {
   const [open, setOpen] = useState(false)
@@ -21,7 +18,7 @@ const Header: FC = () => {
   return (
     <div className="header fixed z-10 flex h-16 w-screen items-center justify-between px-6 shadow-sm lg:hidden">
       <a href="/">
-        <h3 className={clsx(siteFont.className, 'title text-4xl tracking-wider')}>雪落的小屋</h3>
+        <h3 className={clsx('font-site', 'title text-4xl tracking-wider')}>雪落的小屋</h3>
       </a>
 
       <nav className={clsx('nav hidden items-center sm:flex', open && 'over')} onClick={handleToggle}>
